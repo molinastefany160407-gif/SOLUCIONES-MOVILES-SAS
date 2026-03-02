@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Facturación</title>
+
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="header-left">
+        <img src="/img/SolucionesMovilesLogo.png" class="logo">
+        <span>SOLUCIONES MÓVILES TEC SAS</span>
+    </div>
+
+    <div class="header-right">
+        <span class="fecha-hoy" id="fechaHoy"></span>
+    </div>
+</header>
+
+<!-- CONTENEDOR GENERAL -->
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <ul>
+            <li class="active" onclick="cargarVista('dashboard', this)">
+                <i class="fa-solid fa-chart-line"></i> Dashboard
+            </li>
+
+            <li onclick="cargarVista('facturacion', this)">
+                <i class="fa-solid fa-file-invoice"></i> Facturación
+            </li>
+
+            <li onclick="cargarVista('clientes', this)">
+                <i class="fa-solid fa-users"></i> Clientes
+            </li>
+
+            <li onclick="cargarVista('productos', this)">
+                <i class="fa-solid fa-box"></i> Productos
+            </li>
+
+            <li onclick="cargarVista('reportes', this)">
+                <i class="fa-solid fa-chart-pie"></i> Reportes
+            </li>
+
+            <li onclick="cargarVista('configuracion', this)">
+                <i class="fa-solid fa-gear"></i> Configuración
+            </li>
+        </ul>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="content" id="contenido">
+
+        <!-- DASHBOARD -->
+        <section class="dashboard">
+
+            <!-- KPIs -->
+            <div class="kpis">
+                <div class="kpi-card">
+                    <i class="fa-solid fa-dollar-sign"></i>
+                    <div>
+                        <h4>Ventas hoy</h4>
+                        <p id="ventasHoy">$ 0</p>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <div>
+                        <h4>Ventas del mes</h4>
+                        <p id="ventasMes">$ 0</p>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    <div>
+                        <h4>Facturas</h4>
+                        <p id="totalFacturas">0</p>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <i class="fa-solid fa-users"></i>
+                    <div>
+                        <h4>Clientes</h4>
+                        <p id="totalClientes">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GRÁFICOS -->
+            <div class="dashboard-row">
+                <div class="card grande">
+                    <h3>Ventas recientes</h3>
+                    <div class="grafico-placeholder">
+                        📊 Gráfico de ventas
+                    </div>
+                </div>
+
+                <div class="card" display="none">
+                    <h3>Ventas por empresa</h3>
+                    <ul class="lista-resumen">
+                        <li>Soluciones Móviles Tec <strong>$ 0</strong></li>
+                        <li>Móviles Tienda <strong>$ 0</strong></li>
+                        <li>Tecnosolar Colombia <strong>$ 0</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ÚLTIMAS FACTURAS -->
+            <div class="card">
+                <h3>Últimas facturas</h3>
+
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Cliente</th>
+                            <th>Empresa</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaUltimasFacturas">
+                        <tr>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ALERTAS -->
+            <div class="card alertas">
+                <h3>Alertas</h3>
+                <ul>
+                    <li>⚠️ Facturas pendientes</li>
+                    <li>⚠️ Productos con bajo stock</li>
+                    <li>⚠️ Ventas bajas esta semana</li>
+                </ul>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<!-- BOTÓN FLOTANTE -->
+<div class="fab-container">
+    <button class="fab" onclick="toggleFabMenu()">+</button>
+
+    <div class="fab-menu" id="fabMenu">
+        <button onclick="cargarFactura()">
+            <i class="fa-solid fa-file-invoice"></i> Nueva factura
+        </button>
+
+        <button onclick="cargarVista('clientes')">
+            <i class="fa-solid fa-user-plus"></i> Nuevo cliente
+        </button>
+
+        <button onclick="cargarVista('productos')">
+            <i class="fa-solid fa-box-open"></i> Nuevo producto
+        </button>
+    </div>
+</div>
+
+
+
+
+<script src="script.js"></script>
+</body>
+</html>

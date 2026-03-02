@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Factura</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="factura" id="factura">
+
+    <!-- ENCABEZADO -->
+    <div class="encabezado">
+        <img id="logoEmpresa" src="img/TecnosolarLogo.png" class="logo">
+
+        <div class="datos-empresa">
+            <select id="empresa" onchange="cambiarEmpresa()">
+                <option value="soluciones">Soluciones Móviles Tec</option>
+                <option value="moviles">Móviles Tienda</option>
+                <option value="tecnosolar">Tecnosolar Colombia</option>
+            </select>
+
+            <p><strong>NIT:</strong> <span id="nit">901806342-2</span></p>
+            <p>Caucasia - Antioquia</p>
+        </div>
+
+        <div class="factura-numero">
+            <p><strong>No.</strong></p>
+            <input type="text">
+            <p><strong>Fecha</strong></p>
+            <input type="date">
+        </div>
+    </div>
+
+    <!-- CLIENTE -->
+    <div class="cliente">
+        <p>Señor(a): <input type="text"></p>
+        <p>Dirección: <input type="text"></p>
+        <p>Cel/Tel: <input type="text"></p>
+    </div>
+
+    <!-- TABLA PRODUCTOS -->
+    <table>
+        <thead>
+            <tr>
+                <th>Cant.</th>
+                <th>Detalle</th>
+                <th>Valor Unit.</th>
+                <th>IVA</th>
+                <th>Valor Total</th>
+            </tr>
+        </thead>
+        <tbody id="productos"></tbody>
+    </table>
+
+    <button onclick="agregarProducto()">Agregar línea</button>
+
+    <!-- TOTALES -->
+    <div class="totales">
+    <div class="linea-total">
+        <span>Subtotal:</span>
+        <span id="subtotal">$ 0</span>
+    </div>
+
+    <div class="linea-total">
+        <span>IVA (19%):</span>
+        <span id="iva">$ 0</span>
+    </div>
+
+    <div class="linea-total total-final">
+        <span>TOTAL:</span>
+        <span id="total">$ 0</span>
+    </div>
+</div>
+
+
+
+    <!-- FIRMAS -->
+    <div class="firmas">
+        <div>RECIBE: FIRMA CLIENTE</div>
+        <div>ELABORADA POR</div>
+    </div>
+
+    <button onclick="window.print()">Imprimir</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
